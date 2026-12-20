@@ -53,14 +53,17 @@
 Every $(\max,+,-)$ circuit, and every ReLU network, that computes the value $f_{B_n}(w)=\max_\pi\sum_iw_{i\pi(i)}$ of the
 assignment problem splits as $f_{B_n}=f_R-f_Q$, where $R=B_n+Q$ is a Minkowski sum with the Birkhoff polytope and $f_R$, $f_Q$ are
 computed by monotone circuits with positive scalar gates (STCs) of comparable size. Without subtraction ($Q=\{0\}$) exponential size
-is necessary (Hertrich and Stargalla), and recent preprints claim polynomial size with subtraction. So some subtrahend $Q$ works,
-and we ask which. Our main result is a list of necessary conditions: if $f_{B_n+Q}$ has an STC of size $s$, then $Q$ has
-zero-margin dimension at least $(n/O(\log s))^2$, a zero-margin edge with at least $c\,n\ln\ln s/\ln s$ non-zero entries, and at
-least $\exp(c\,n\ln n/\ln s)$ pairwise non-parallel zero-margin edges. Consequently translations, generalized permutahedra,
-zonotopes with polynomially many generators and Minkowski sums of polynomially many small polytopes never work, and every
-working subtrahend of polynomial size has $e^{\Omega(n)}$ vertices. The proofs combine the rectangle bound of Hertrich and
-Stargalla with face selection and subdivided Ramanujan graphs. For satisfiability, given by clause-deletion bits, we show the Boolean analogue: if $P-Q$ separates uniquely satisfiable from
-unsatisfiable $3$-CNFs with margin $\delta$ and $P$ is a polynomial-size monotone real circuit, then $Q$ has range at least
+is necessary (Hertrich and Stargalla), and recent preprints claim polynomial size with subtraction.
+We prove necessary conditions for any family of polytopes $Q=Q_n$ for which $f_{B_n+Q}$ on all real inputs has
+polynomial-size STCs. Such a $Q$ has zero-margin dimension $\Omega(n^2)$, a zero-margin edge with
+$\Omega(n\ln\ln n/\ln n)$ non-zero entries and $e^{\Omega(n\ln\ln n)}$ pairwise non-parallel zero-margin
+edges. In particular $Q$ has $e^{\Omega(n\ln\ln n)}$ vertices. This excludes translations, generalized
+permutahedra, zonotopes with polynomially many generators and Minkowski sums of polynomially many polytopes
+with polynomially many vertices each. The proofs combine the rectangle bound of Hertrich and
+Stargalla with face selection and subdivided Ramanujan graphs. We also prove a Boolean analogue for
+satisfiability encoded by clause-deletion bits. If $P-Q$ separates uniquely satisfiable from
+unsatisfiable $3$-CNFs with margin $\delta$, $P$ has a polynomial-size monotone real circuit of bounded fan-in and
+$Q$ is non-decreasing, then $Q$ has range at least
 $\delta M$ up to a polylogarithmic factor, $M$ the number of clauses, and this is tight. A companion paper measures the same
 subtraction by the formal degree \cite{L}.
 \end{abstract}
@@ -121,7 +124,7 @@ For which polytopes $Q$ does $f_{B_n+Q}$ have STCs of polynomial size? What must
 \node[box,text width=3.1cm] (c) at (0,0) {$(\max,+,-)$ circuit\\ or ReLU network\\ for $f_{B_n}$, size $s$};
 \node[box,text width=2.9cm] (d) at (4.0,0) {$f_{B_n}=f_R-f_Q$\\ $R=B_n+Q$\\ (\cref{lem:split})};
 \node[box,fill=orange!20] (u) at (9.6,1.0) {\emph{useless} $Q$: translations,\\ permutahedra, few\\ zero-margin directions};
-\node[box,fill=cyan!20] (w) at (9.6,-1.0) {\emph{working} $Q$: zero-margin\\ dimension $\ge(n/\log s)^2$,\\ long edges, $e^{\Omega(n)}$ vertices};
+\node[box,fill=cyan!20] (w) at (9.6,-1.0) {\emph{working} $Q$: zero-margin\\ dimension $\Omega(n^2)$,\\ long edges, $e^{\Omega(n)}$ vertices};
 \draw[arr] (c)--(d); \draw[arr] (d.east)--(u.west) node[pos=0.55,above,sloped] {\footnotesize size $2^{\Omega(n)}$}; \draw[arr] (d.east)--(w.west) node[pos=0.55,below,sloped] {\footnotesize size poly$(n)$};
 \end{tikzpicture}
 \caption{The question of this paper. Every circuit with subtraction gives a subtrahend $Q$; \cref{thm:faces,thm:necessary,thm:count}
@@ -129,9 +132,10 @@ say which subtrahends force exponential size and what a subtrahend of a polynomi
 \label{fig:question}
 \end{figure}
 
-This paper gives partial negative answers: large and natural classes of subtrahends are useless, and every working
-subtrahend is forced to have a specific shape. The bounds hold for every STC computing $f_{B_n+Q}$; they do not use the
-complexity of $Q$. They are consistent with the claimed constructions and describe the shape their subtrahends must have.
+We call a family $Q=Q_n$ \emph{working} if $f_{B_n+Q}$ on all real inputs has polynomial-size STCs.
+Our necessary conditions concern the size of the circuit for $f_{B_n+Q}$ alone, with no bound assumed on
+the cost of computing $f_Q$. The size restriction matters. Taking $Q=\{0\}$ and enumerating all permutations
+gives a finite circuit even though $Q$ has no edges.
 
 \subsection{Notation}
 $L=\{z\in\R^{n\times n}:\text{all row and column sums of $z$ vanish}\}$ is the direction space of $B_n$; its elements are
@@ -209,8 +213,9 @@ dimension $u=\dim(\lin(Q-Q)\cap L)$ of $Q$ satisfies
 \[
   u>\frac{n^2}{k}-n\qquad\text{and}\qquad u>n^2-kn-n(n-k+1)\Bigl(\frac{k-1}{n}\Bigr)^{1/k}.
 \]
-In particular $u\ge\bigl(1-3^{-1/(3a)}-o(1)\bigr)n^2$ if $s\le n^a$ with $a>0$ fixed, and $u\ge c\,n^2\min\{1,\ln n/\ln s\}$
-if $n\ge C_0$ and $\ln s\le n^{1/3}$;
+In particular, if $s\le n^a$ for fixed $a>0$, then
+$u\ge\bigl(1-3^{-1/(3a)}-o(1)\bigr)n^2$.
+For $n\ge C_0$ and $\ln s\le n^{1/3}$ we have $u\ge c\,n^2\min\{1,\ln n/\ln s\}$.
 \item for every bipartite graph $G$ on a block with a perfect matching, no forced edge and $\beta(G)>s$, $Q$ has an edge in
 $L_G$;
 \item if $C_0\le s<e^{cn}$, then $Q$ has a zero-margin edge with at least $c\,n\ln\ln s/\ln s$ non-zero entries.
@@ -841,8 +846,9 @@ $0/1$ coefficient vectors. Two matchings whose paths are complementary (they dif
 $\PM(G_m)$: the direction that is $1$ on the cells of the two matchings and $0$ elsewhere is maximized by these two only. These
 $2^{m-1}$ edges are pairwise non-parallel, so $\delta(\PM(G_m))\ge2^{m-1}=2^{n/2-2}$. Hence a bound on $\delta$ does not by
 itself give a lower bound for $(\max,+,-)$ circuits with $\mathrm{poly}(n)$-Lipschitz gates (\cref{q:lip}); what
-\cref{thm:count} shows is that the subtrahend of such a circuit, like every working subtrahend, must carry an exponential number
-of the cycle directions of $B_n$.
+\cref{thm:count} shows is that every working subtrahend has exponentially many zero-margin edge directions.
+The proof uses a cycle contained in the support of each direction. The direction itself need not be supported
+on that cycle.
 \end{remark}
 
 \section{Subtraction}\label{sec:subtraction}
@@ -884,15 +890,19 @@ linear forms with non-negative coefficients has as Newton polytope a sum of simp
 is a translate of $Z_4$. Apply \cref{cor:classes} and \cref{lem:normal}.
 \end{proof}
 
-\begin{remark}[The dictionary with positive rational functions]
-Reading a constant-free $(\max,+,-,\lambda)$ circuit classically ($\max\mapsto+$, $+\mapsto\times$, $-\mapsto\div$,
-$\lambda\cdot\mapsto(\cdot)^\lambda$) gives a subtraction-free circuit of the same shape computing a positive rational
-function $F=P/P'$ with $\mathrm{Trop}\,F=f_{\Newt P}-f_{\Newt P'}$; for circuits without power gates this is
-\cite[Proposition~4]{HKL}, and the same induction covers power gates $z\mapsto z^\lambda$, $\lambda>0$, if one allows real
-exponents in $P,P'$. So the $(\max,+,-)$ complexity of
-$f_{B_n}$ is the least subtraction-free complexity (with real power gates) of a positive $P/P'$ with $\Newt P=B_n+\Newt P'$, and
-the results above are statements about which denominators $P'$ cannot work. Since $\Newt$ ignores coefficients, lower
-bounds for the permanent polynomial itself do not bear on this question.
+\begin{remark}[Positive rational functions]
+Replace the gates $\max,+,-$ of a constant-free circuit by addition, multiplication and division, respectively.
+On positive inputs the new circuit computes a ratio $F=P/P'$ of polynomials with nonnegative coefficients.
+By \cite[Proposition~4]{HKL}, its tropicalization is $f_{\Newt P}-f_{\Newt P'}$.
+Thus if the original circuit computes $f_{B_n}$, then $\Newt P=B_n+\Newt P'$ and our bounds constrain
+the denominator through its Newton polytope.
+
+With arbitrary positive real scalar gates, the corresponding operations on positive inputs are real powers.
+The tropical identity still follows by taking the limit of $t^{-1}\log F(e^{tw})$ as $t\to\infty$,
+with exponentials taken coordinatewise. At each addition gate the discrepancy from the maximum of the two
+scaled logarithms is at most $(\log 2)/t$, and a power multiplies the scaled logarithm by its exponent.
+This argument does not require $F$ to be rational. For instance, raising $1+x$ to the power $1/2$
+gives a nonrational function. In this setting \cref{lem:split} supplies the polytopes directly.
 \end{remark}
 
 \begin{remark}[Spanning trees and the limits of the method]\label{rem:trees}
@@ -919,7 +929,8 @@ $\R^{n\times n}$, with $s$ replaced by that polynomial: if the network has polyn
 support function of a polytope $Q$ whose zero-margin directions span $\Omega(n^2)$ dimensions and which has
 $e^{\Omega(n\ln\ln n)}$ zero-margin edge directions. Our results do not decide whether polynomial-size exact ReLU networks for $f_{B_n}$ exist (see
 \cref{sec:related} for the preprints that claim them); they constrain the shape of the convex part of any such network. For a Boolean target, \cref{cor:relu} says that once a ReLU
-network deciding unique $3$-SAT is written as a difference of two monotone networks, the subtracted network must have range
+network deciding unique $3$-SAT is written as a difference of two monotone networks with polynomial size and bounded
+fan-in, the subtracted network must have range
 $\delta M$ up to a polylogarithmic factor.
 \end{remark}
 
@@ -1193,7 +1204,8 @@ The obstacle is the interpolation step: below one maximum gate there may be many
 Close the gap between $\Omega(n\log\log n/\log n)$ and $2n$ for the length of the zero-margin edges of a polynomial-size
 subtrahend. Faces of $B_n$ cannot do it alone: a face $\PM(G)$ with $\girth(G)>\ell$ and $\beta(G)\ge e^{ck}$ needs about $k\ell$
 rows. Is there a working subtrahend all of whose zero-margin edges have $O(n)$ non-zero entries? What do the subtrahends of
-\cite{Barez,BHKLS,KKT} look like? By \cref{thm:necessary} and \cref{thm:count} the subtrahends $Q_\Psi$ of their circuits
+\cite{Barez,BHKLS,KKT} look like? If the claimed polynomial-size constructions are correct,
+\cref{thm:necessary} and \cref{thm:count} imply that the subtrahends $Q_\Psi$ of their circuits
 (\cref{sec:subtraction}) have zero-margin dimension $\Omega(n^2)$, zero-margin edges with $\Omega(n\log\log n/\log n)$
 non-zero entries, and $e^{\Omega(n\ln\ln n)}$ zero-margin edge directions and vertices; we have not computed them. Must the
 zero-margin dimension of a polynomial-size subtrahend be $(1-o(1))n^2$? \Cref{thm:necessary}(a) gives the fraction
@@ -1226,9 +1238,10 @@ scalars is bounded?
 \end{question}
 
 \subsection*{Lean formalization}\label{sec:lean}
-The statements below are checked in Lean~4 (v4.37.0) with Mathlib, in the folder \texttt{lean/} of this paper's repository,
-\url{https://github.com/Ruwad-io/paper-minkowski-summands} (files \texttt{MinkowskiSummands/E*.lean}, \texttt{MinkowskiSummands/J.lean}, \texttt{MinkowskiSummands/J\_dc.lean}). Nothing there uses \texttt{sorry}, and every constant depends only on the
-axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
+The \href{https://github.com/Ruwad-io/paper-minkowski-summands}{repository} contains a Lean~4
+(v4.37.0) project with Mathlib. The files \texttt{E*.lean}, \texttt{J.lean} and \texttt{J\_dc.lean}
+are in \texttt{lean/MinkowskiSummands/}. They use no \texttt{sorry}. The only axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A statement is listed as checked
 when the Lean theorem is the statement of the paper and every step of its proof inside the paper is checked too.
 Results cited from other works are never axioms: when needed they are explicit hypotheses of the Lean theorem.
 The file \texttt{lean/ETAT.md} lists every numbered statement with its status.

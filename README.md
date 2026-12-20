@@ -2,29 +2,23 @@
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25446093](https://doi.org/10.5281/zenodo.25446093).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459468](https://doi.org/10.5281/zenodo.25459468).
 
 ## In plain words
 
-Three workers and three jobs: each worker is good at some jobs. There are 6 ways to give
-each worker one job, and you want the way with the highest total value. This is the
-*assignment problem*. With 30 workers there are more ways than atoms in the universe, yet
-good methods solve it fast.
+Suppose you want to assign one job to each of 30 workers to get the highest total score.
+There are more than 10³² possible assignments. A circuit can try all of them and take the
+maximum, but its size quickly becomes prohibitive.
 
-Neural networks built from "add", "take the larger" and "subtract" can compute the best
-value. Without subtraction, any such network must be enormous (Hertrich and Stargalla).
-Recent preprints claim that subtraction makes small networks possible. Every such network
-secretly computes "big monotone part minus another monotone part". This paper asks what
-the subtracted part must look like, and proves that it must itself be very complex: it has
-a huge number of corners, exponential in the number of workers. Many simple choices are
-ruled out.
-
-Why it matters: it explains what any small network for this classic problem has to hide,
-and gives the same kind of answer for logic puzzles.
+What must a small circuit that also uses subtraction look like? Its output can be written
+as the difference of two functions built from addition, maximum and positive scaling.
+We show that if the circuit size grows only polynomially in the number of workers, then
+the polytope representing the subtracted function must have exponentially many vertices.
+This rules out several simple choices for the subtracted term.
 
 ## Technical summary
 
-Every $`(\max,+,-)`$ circuit, and every ReLU network, that computes the value $`f_{B_n}(w)=\max_\pi\sum_iw_{i\pi(i)}`$ of the assignment problem splits as $`f_{B_n}=f_R-f_Q`$, where $`R=B_n+Q`$ is a Minkowski sum with the Birkhoff polytope and $`f_R`$, $`f_Q`$ are computed by monotone circuits with positive scalar gates (STCs) of comparable size. Without subtraction ($`Q=\{0\}`$) exponential size is necessary (Hertrich and Stargalla), and recent preprints claim polynomial size with subtraction. So some subtrahend $`Q`$ works, and we ask which. Our main result is a list of necessary conditions: if $`f_{B_n+Q}`$ has an STC of size $`s`$, then $`Q`$ has zero-margin dimension at least $`(n/O(\log s))^2`$, a zero-margin edge with at least $`c n\ln\ln s/\ln s`$ non-zero entries, and at least $`\exp(c n\ln n/\ln s)`$ pairwise non-parallel zero-margin edges. Consequently translations, generalized permutahedra, zonotopes with polynomially many generators and Minkowski sums of polynomially many small polytopes never work, and every working subtrahend of polynomial size has $`e^{\Omega(n)}`$ vertices. The proofs combine the rectangle bound of Hertrich and Stargalla with face selection and subdivided Ramanujan graphs. For satisfiability, given by clause-deletion bits, we show the Boolean analogue: if $`P-Q`$ separates uniquely satisfiable from unsatisfiable $`3`$-CNFs with margin $`\delta`$ and $`P`$ is a polynomial-size monotone real circuit, then $`Q`$ has range at least $`\delta M`$ up to a polylogarithmic factor, $`M`$ the number of clauses, and this is tight. A companion paper measures the same subtraction by the formal degree.
+Every $`(\max,+,-)`$ circuit, and every ReLU network, that computes the value $`f_{B_n}(w)=\max_\pi\sum_iw_{i\pi(i)}`$ of the assignment problem splits as $`f_{B_n}=f_R-f_Q`$, where $`R=B_n+Q`$ is a Minkowski sum with the Birkhoff polytope and $`f_R`$, $`f_Q`$ are computed by monotone circuits with positive scalar gates (STCs) of comparable size. Without subtraction ($`Q=\{0\}`$) exponential size is necessary (Hertrich and Stargalla), and recent preprints claim polynomial size with subtraction. We prove necessary conditions for any family of polytopes $`Q=Q_n`$ for which $`f_{B_n+Q}`$ on all real inputs has polynomial-size STCs. Such a $`Q`$ has zero-margin dimension $`\Omega(n^2)`$, a zero-margin edge with $`\Omega(n\ln\ln n/\ln n)`$ non-zero entries and $`e^{\Omega(n\ln\ln n)}`$ pairwise non-parallel zero-margin edges. In particular $`Q`$ has $`e^{\Omega(n\ln\ln n)}`$ vertices. This excludes translations, generalized permutahedra, zonotopes with polynomially many generators and Minkowski sums of polynomially many polytopes with polynomially many vertices each. The proofs combine the rectangle bound of Hertrich and Stargalla with face selection and subdivided Ramanujan graphs. We also prove a Boolean analogue for satisfiability encoded by clause-deletion bits. If $`P-Q`$ separates uniquely satisfiable from unsatisfiable $`3`$-CNFs with margin $`\delta`$, $`P`$ has a polynomial-size monotone real circuit of bounded fan-in and $`Q`$ is non-decreasing, then $`Q`$ has range at least $`\delta M`$ up to a polylogarithmic factor, $`M`$ the number of clauses, and this is tight. A companion paper measures the same subtraction by the formal degree.
 
 ## Contents
 
@@ -64,11 +58,6 @@ bash check_axioms.sh    # every constant uses only propext, Classical.choice, Qu
 No `sorry` and no `axiom`. Results cited from other works are explicit hypotheses of the
 Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 
-## Use of AI
-
-The author used generative AI tools in the preparation of this work, including for proofs
-and code, and takes full responsibility for its content.
-
 ## Cite
 
 ```bibtex
@@ -77,7 +66,7 @@ and code, and takes full responsibility for its content.
   title  = {Which subtrahends can compute the assignment problem? Lower bounds for (max,+,-) circuits through Minkowski summands},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25446093},
+  doi    = {10.5281/zenodo.25459468},
   url    = {https://github.com/Ruwad-io/paper-minkowski-summands}
 }
 ```
