@@ -1,4 +1,4 @@
-# Which subtrahends can compute the assignment problem? Lower bounds for (max,+,-) circuits through Minkowski summands
+# Which subtrahends can compute the assignment problem?
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
 
@@ -6,7 +6,7 @@
 > ([paper-price-of-subtraction](https://github.com/Ruwad-io/paper-price-of-subtraction),
 > doi:[10.5281/zenodo.25506431](https://doi.org/10.5281/zenodo.25506431)).
 
-Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459468](https://doi.org/10.5281/zenodo.25459468).
+Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25544872](https://doi.org/10.5281/zenodo.25544872).
 
 <!-- figure -->
 ![Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.](figure.png)
@@ -73,10 +73,10 @@ Lean theorems. `lean/ETAT.md` lists the statements of the paper checked in Lean.
 ```bibtex
 @misc{Mohamed2026MinkowskiSummands,
   author = {Sameh Mohamed},
-  title  = {Which subtrahends can compute the assignment problem? Lower bounds for (max,+,-) circuits through Minkowski summands},
+  title  = {Which subtrahends can compute the assignment problem?},
   year   = {2026},
   note   = {arXiv: to be added},
-  doi    = {10.5281/zenodo.25459468},
+  doi    = {10.5281/zenodo.25544872},
   url    = {https://github.com/Ruwad-io/paper-minkowski-summands}
 }
 ```

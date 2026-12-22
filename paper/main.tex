@@ -41,11 +41,11 @@
 \DeclareMathOperator{\girth}{girth}
 \allowdisplaybreaks[1]
 
-\title[Which subtrahends can compute the assignment problem?]{Which subtrahends can compute the assignment problem?\\ Lower bounds for $(\max,+,-)$ circuits through Minkowski summands}
+\title[Which subtrahends can compute the assignment problem?]{Which subtrahends can compute the assignment problem?}
 \author{Sameh Mohamed}
 \address{Ruwad, Paris, France}
 \email{abonur@ruwad.io}
-\date{December 20, 2026}
+\date{22 December 2026 (version 3)}
 
 \begin{document}
 
@@ -71,6 +71,8 @@ subtraction by the formal degree \cite{L}.
 \maketitle
 
 \section{Introduction}
+
+Monotone circuits need exponential size to compute the value of the assignment problem, and recent preprints claim that subtraction brings this down to polynomial size. A circuit with subtraction computes this value as a difference $f_R-f_Q$ of two monotone computations, where $Q$ is a polytope, the \emph{subtrahend}. We ask which polytopes $Q$ can play this role. Our answer is a list of necessary conditions. A useful subtrahend must be complicated: it has $e^{\Omega(n\ln\ln n)}$ vertices, and several natural families of polytopes are excluded.
 
 \subsection{Circuits, polytopes and the question}
 A \emph{scalar tropical circuit} (STC) over variables $(w_i)_{i\in I}$ has input gates $w_i$ and $0$, maximum gates of
