@@ -8,6 +8,12 @@
 
 Paper, computer checks and Lean 4 formalisation. arXiv: *to be added*. DOI: [10.5281/zenodo.25459468](https://doi.org/10.5281/zenodo.25459468).
 
+<!-- figure -->
+![Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.](figure.png)
+
+*Every point of P plus every point of Q. The paper asks which hidden shapes Q can help; the answer: only ones with an enormous number of corners. Here Q has 4.* Figure drawn for [ruwad.io/research](https://ruwad.io/research/).
+<!-- /figure -->
+
 ## In plain words
 
 Suppose you want to assign one job to each of 30 workers to get the highest total score.
