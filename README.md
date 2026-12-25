@@ -1,3 +1,5 @@
+> **This paper is now part of** “The price of subtraction for the assignment problem”: https://github.com/Ruwad-io/papers/tree/main/price-of-subtraction. This repository is kept as a read-only archive.
+
 # Which subtrahends can compute the assignment problem?
 
 **Sameh Mohamed** — Ruwad, Paris, France — abonur@ruwad.io
